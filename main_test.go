@@ -12,8 +12,8 @@ import (
 	"testing"
 
 	"github.com/jdkruzr/booxnotetosvg/internal/booxnote"
-	"github.com/jdkruzr/booxnotetosvg/internal/booxnote/testutil"
 	pb "github.com/jdkruzr/booxnotetosvg/internal/booxnote/proto"
+	"github.com/jdkruzr/booxnotetosvg/internal/booxnote/testutil"
 	"github.com/jdkruzr/booxnotetosvg/internal/svgrender"
 )
 

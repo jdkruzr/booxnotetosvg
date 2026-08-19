@@ -15,8 +15,8 @@ func TestPressureToWidth(t *testing.T) {
 		penType   int32
 		want      float64
 	}{
-		{"gel full pressure", 4095, 2, 3, 2.0},              // 0.4*2 + 1*(0.6)*2
-		{"square pen full", 4095, 2, 47, 2.2},               // 0.9*2 + 1*(0.2)*2
+		{"gel full pressure", 4095, 2, 3, 2.0},               // 0.4*2 + 1*(0.6)*2
+		{"square pen full", 4095, 2, 47, 2.2},                // 0.9*2 + 1*(0.2)*2
 		{"zero pressure clamps to min factor", 0, 2, 3, 0.8}, // 0.4*2
 		{"tiny stroke clamps to 0.5", 0, 0.1, 2, 0.5},
 		{"overpressure clamps to 1.0 normalized", 9000, 2, 47, 2.2},

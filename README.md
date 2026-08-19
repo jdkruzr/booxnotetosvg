@@ -15,6 +15,7 @@ boox2svg [flags] file.note [file2.note ...]
   --pages RANGE        pages to convert, e.g. "1,3-5" (1-based; default all)
   --precision N        coordinate decimal places (default 2)
   -v                   verbose logging
+  --version            print version and exit
 ```
 
 Output lands in `{out}/{note name}/page_NNN.svg`, one directory per input note.
@@ -38,6 +39,16 @@ Output lands in `{out}/{note name}/page_NNN.svg`, one directory per input note.
 - Charcoal and pencil textures render as flat ink.
 - Very sharp hairpin turns in envelope mode can show small outline lumps; use `--stroke-style segments` if one bothers you.
 
+## Install
+
+Grab a prebuilt binary for Linux, macOS, or Windows from the [releases page](https://github.com/jdkruzr/booxnotetosvg/releases), or:
+
+```
+go install github.com/jdkruzr/booxnotetosvg@latest
+```
+
+(the installed binary is named `booxnotetosvg`; rename it to `boox2svg` if you like the shorter name.)
+
 ## Build
 
 ```
@@ -46,3 +57,7 @@ go test ./...
 ```
 
 Pure Go, single dependency (`google.golang.org/protobuf`).
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).

@@ -32,8 +32,8 @@ func ValidStrokeStyle(s StrokeStyle) bool {
 
 // Options controls SVG output.
 type Options struct {
-	StrokeStyle StrokeStyle                     // default StrokeEnvelope
-	Precision   int                             // coordinate decimals, default 2
+	StrokeStyle StrokeStyle                      // default StrokeEnvelope
+	Precision   int                              // coordinate decimals, default 2
 	Logf        func(format string, args ...any) // optional verbose logger
 }
 

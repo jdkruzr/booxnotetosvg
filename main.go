@@ -10,12 +10,39 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"runtime/debug"
 	"strconv"
 	"strings"
 
 	"github.com/jdkruzr/booxnotetosvg/internal/booxnote"
 	"github.com/jdkruzr/booxnotetosvg/internal/svgrender"
 )
+
+// version is stamped at build time with -ldflags "-X main.version=vX.Y.Z";
+// otherwise it falls back to the VCS info Go embeds in the binary.
+var version = ""
+
+func versionString() string {
+	if version != "" {
+		return version
+	}
+	info, ok := debug.ReadBuildInfo()
+	if !ok {
+		return "dev"
+	}
+	if info.Main.Version != "" && info.Main.Version != "(devel)" {
+		return info.Main.Version
+	}
+	for _, s := range info.Settings {
+		if s.Key == "vcs.revision" {
+			if len(s.Value) > 12 {
+				return "dev-" + s.Value[:12]
+			}
+			return "dev-" + s.Value
+		}
+	}
+	return "dev"
+}
 
 type config struct {
 	outDir      string
@@ -41,6 +68,7 @@ func run(args []string, errw io.Writer) int {
 		pagesSpec   string
 		precision   int
 		verbose     bool
+		showVersion bool
 	)
 	fs.StringVar(&outDir, "o", ".", "output directory")
 	fs.StringVar(&outDir, "out", ".", "output directory")
@@ -49,6 +77,7 @@ func run(args []string, errw io.Writer) int {
 	fs.StringVar(&pagesSpec, "pages", "", "pages to convert, e.g. \"1,3-5\" (1-based; default all)")
 	fs.IntVar(&precision, "precision", 2, "coordinate decimal places")
 	fs.BoolVar(&verbose, "v", false, "verbose logging")
+	fs.BoolVar(&showVersion, "version", false, "print version and exit")
 	fs.Usage = func() {
 		fmt.Fprintf(errw, "usage: boox2svg [flags] file.note [file2.note ...]\n\n")
 		fs.PrintDefaults()
@@ -56,6 +85,10 @@ func run(args []string, errw io.Writer) int {
 
 	if err := fs.Parse(args); err != nil {
 		return 2
+	}
+	if showVersion {
+		fmt.Fprintf(errw, "boox2svg %s\n", versionString())
+		return 0
 	}
 	if fs.NArg() == 0 {
 		fs.Usage()
